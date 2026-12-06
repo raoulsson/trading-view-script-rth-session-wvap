@@ -173,7 +173,8 @@ Version `2026.11.04-2200` fixes consecutive-session resets on RTH-only charts an
 Daily VWAP on its first available bar. All three timezone sessions use the same occurrence rule.
 Version `2026.11.04-2230` adds the explicit complete-family plot order described above, while
 preserving each calculation and individual plot/label expression. Local tests port the Pine formulas and compare them with independent calendar and weighted-price
-oracles, including a captured TradingView NQ 30m dataset across the November 2026 DST change:
+oracles, including a synthetic 30m dataset on a futures session grid across the November 2026 DST
+change (invented prices and volumes, written by `tests/fixtures/generate_synthetic.py`):
 
 ```sh
 python3 -m unittest discover -s tests -v
