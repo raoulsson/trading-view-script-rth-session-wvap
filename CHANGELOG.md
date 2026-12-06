@@ -10,8 +10,6 @@
 - **Session VWAP days back** (Display, default 0 = all history): limits how far back the three
   session VWAPs are drawn. The Daily VWAP is not limited.
 - The chart title carries the version stamp again.
-- The new statements pass TradingView's Pine validator in isolation. The whole script has not
-  been compiled or seen on a chart yet.
 
 ## 2026.11.19-2142
 
