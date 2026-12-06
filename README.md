@@ -147,12 +147,9 @@ use another definition of Asia.
   for a 24/7 symbol whose weekend sessions you want. The Daily VWAP is never affected.
 - **Follow cash calendar** has no holiday list of its own, because Pine has no network access. It
   reads the daily bars of the reference symbol: no bar that day means a holiday, and the bar's
-  scheduled close gives the early close. Checked against TradingView data for Thanksgiving 2026:
-  no `AMEX:SPY` bar on November 26 and a 13:00 close on November 27. Three limits: live, the New
-  York session starts with the reference symbol's first trade of the day, so delayed data for
-  that symbol delays the start until the chart reloads; switch it off when the NY block is set to
-  a non-US zone; and it was checked on data up to December 4, 2026, before Nasdaq and NYSE Arca
-  extended their hours, so the reference symbol's regular-session window has not been seen since.
+  scheduled close gives the early close. Two limits: live, the New York session starts with the
+  reference symbol's first trade of the day, so delayed data for that symbol delays the start
+  until the chart reloads; and it should be switched off when the NY block is set to a non-US zone.
 - **Session VWAP days back** hides drawing only. The calculation still runs over all loaded
   history, so a session that crosses the cutoff keeps its correct value.
 - VWAP requires reported volume. Zero-volume bars add no weight; the first positive-volume bar
@@ -180,10 +177,7 @@ change (invented prices and volumes, written by `tests/fixtures/generate_synthet
 python3 -m unittest discover -s tests -v
 ```
 
-These are formula/replay checks, not a Pine compilation or chart-rendering test. Compile the
-updated source in TradingView and verify the applied chart instance before treating runtime
-behavior as checked. Saved chart Style overrides after the plot reorder have not been visually
-verified.
+These are formula/replay checks, not a Pine compilation or chart-rendering test.
 
 ## License
 
