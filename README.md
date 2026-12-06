@@ -37,6 +37,13 @@ This project keeps the same MPL-2.0 license (see [`LICENSE`](./LICENSE)).
   only the chart's display timezone does not change Pine calculations.
 - **New York = RTH.** The NY session defaults to the regular cash session, **09:30–16:00 ET**,
   so the NY VWAP anchors to the 09:30 open.
+- **Trading days only.** With **Skip weekends** on (the default), the Asia, Europe and New York
+  sessions run only on occurrences that open Monday to Friday in their own timezone, so a 24/7
+  symbol gets no session VWAPs on Saturday and Sunday. The New York session can also **follow a
+  cash calendar**: it is drawn only while a reference symbol (default `AMEX:SPY`) has its regular
+  session that day, so exchange holidays draw nothing and half days stop at the early close.
+- **Look-back limit.** **Session VWAP days back** draws the three session VWAPs only within that
+  many calendar days of the chart's last bar. The default 0 draws all history.
 - **Pine v6 migration.** `time()` results (int-or-`na`) are converted to real booleans, since v6
   removed implicit `int`/`float` → `bool` casting; the daily reset uses an explicit boolean
   condition rather than a numeric one.
@@ -90,7 +97,8 @@ Each session (Asia, Europe, NY) is one block:
 Hours are read in the session's OWN market timezone, not your chart timezone —
 they are passed explicitly to Pine's time():
 
-    tNY = time(timeframe.period, NY_session_full + ':1234567', tzNY)
+    WEEKDAYS = skipWeekends ? ':23456' : ':1234567'
+    tNY = time(timeframe.period, NY_session_full + WEEKDAYS, tzNY)
 
 Consequences:
   • 0930-1600 always means New York local wall-clock — whether your chart is
@@ -112,9 +120,11 @@ Globex reopen. Session naming varies by market; choose a different preset or cus
 use another definition of Asia.
 </pre>
 
-- **Display:** Daily and session VWAP toggles, main value-label toggles (all on by default), and
+- **Display:** Daily and session VWAP toggles, main value-label toggles (all on by default),
+  **Skip weekends** (on by default), **Session VWAP days back** (0 = all history), and
   per-session + Daily std-dev band toggles (off by default).
 - **Asia / Europe / NY Session:** zone+hours dropdown, "Use custom hours" checkbox, custom hours field.
+- **NY Session only:** **Follow cash calendar** (on by default) with its reference symbol.
 - **Calculation:** std-dev multipliers, VWAP source (applies to all VWAPs), label offset.
 
 ## Notes
@@ -131,6 +141,20 @@ use another definition of Asia.
   behavior. It is a partial-session value until a later complete session is available. These
   calculations use whole chart bars; choose an intraday timeframe aligned to the session's
   opening/closing times for accurate boundaries. Coarse bars are not split into intrabars.
+- **Skip weekends** judges an occurrence by the day it opens in the session's own timezone.
+  Tokyo's Monday opening is Sunday evening in New York and stays. A custom overnight New York
+  window that opens Sunday 18:00 is dropped while the setting is on; switch it off for that, or
+  for a 24/7 symbol whose weekend sessions you want. The Daily VWAP is never affected.
+- **Follow cash calendar** has no holiday list of its own, because Pine has no network access. It
+  reads the daily bars of the reference symbol: no bar that day means a holiday, and the bar's
+  scheduled close gives the early close. Checked against TradingView data for Thanksgiving 2026:
+  no `AMEX:SPY` bar on November 26 and a 13:00 close on November 27. Three limits: live, the New
+  York session starts with the reference symbol's first trade of the day, so delayed data for
+  that symbol delays the start until the chart reloads; switch it off when the NY block is set to
+  a non-US zone; and it was checked on data up to December 4, 2026, before Nasdaq and NYSE Arca
+  extended their hours, so the reference symbol's regular-session window has not been seen since.
+- **Session VWAP days back** hides drawing only. The calculation still runs over all loaded
+  history, so a session that crosses the cutoff keeps its correct value.
 - VWAP requires reported volume. Zero-volume bars add no weight; the first positive-volume bar
   initializes valid bands even after initial zero-volume bars. Missing volume makes that
   occurrence's VWAP and bands unavailable until the next session reset. No unweighted or

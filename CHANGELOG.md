@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026.12.06-1649
+
+- **Skip weekends** (Display, on by default): Asia, Europe and New York sessions run only on
+  occurrences that open Monday to Friday in their own timezone. Switch it off for a 24/7 symbol.
+- **Follow cash calendar** (NY Session, on by default): the New York VWAP is drawn only while a
+  reference symbol, default `AMEX:SPY`, has its regular session, so it skips exchange holidays and
+  stops at early closes.
+- **Session VWAP days back** (Display, default 0 = all history): limits how far back the three
+  session VWAPs are drawn. The Daily VWAP is not limited.
+- The chart title carries the version stamp again.
+- The new statements pass TradingView's Pine validator in isolation. The whole script has not
+  been compiled or seen on a chart yet.
+
 ## 2026.11.19-2142
 
 - Keep the short title as `RTH Session VWAP`; TradingView appends the saved script version to the
