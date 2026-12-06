@@ -34,5 +34,3 @@
 - Synced the Pine source with the current reset and plot-order fixes, including session occurrence
   resets on session-only charts and Daily VWAP initialization on the first loaded bar.
 - Updated the README to describe the presets, visible defaults, and Asia-hours convention.
-- TradingView's Pine validator accepts the source with no errors or warnings. The saved chart
-  instance has not yet been visually checked after applying it.
